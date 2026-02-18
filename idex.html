@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oportunidade de Investimento - Rua Belo Horizonte, 131</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .slide:nth-child(even) {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        
+        /* Slide 1: Capa */
+        .hero-slide {
+            background: linear-gradient(135deg, #0c4a6e 0%, #075985 50%, #0f172a 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 3rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fbbf24;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+        
+        /* Content slides */
+        .content-slide {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 3rem;
+            color: #fbbf24;
+            text-align: center;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+            border-left: 4px solid #fbbf24;
+            padding: 2rem;
+            border-radius: 0 12px 12px 0;
+            margin: 2rem 0;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            width: 100%;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        
+        .info-card h3 {
+            color: #fbbf24;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            color: #cbd5e1;
+        }
+        
+        .info-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .label {
+            color: #94a3b8;
+        }
+        
+        .value {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        
+        /* Catalyst Section */
+        .catalyst-section {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0c4a6e 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .catalyst-section::before {
+            content: '🚀';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem;
+            opacity: 0.2;
+        }
+        
+        .catalyst-title {
+            font-size: 2rem;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        
+        .catalyst-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        
+        /* Comparison Table */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .highlight-row {
+            background: rgba(251, 191, 36, 0.1);
+            font-weight: 700;
+        }
+        
+        .highlight-row td {
+            color: #fbbf24;
+        }
+        
+        /* ROI Cards */
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .roi-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .roi-card.recommended {
+            border: 2px solid #fbbf24;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+        }
+        
+        .roi-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .roi-title {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        
+        .roi-metric {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 1rem 0;
+        }
+        
+        .roi-detail {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+        
+        /* SWOT Grid */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .swot-box {
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+        }
+        
+        .swot-box.strengths {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05));
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .swot-box.weaknesses {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .swot-box.opportunities {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .swot-box.threats {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .swot-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .swot-box.strengths .swot-title { color: #22c55e; }
+        .swot-box.weaknesses .swot-title { color: #ef4444; }
+        .swot-box.opportunities .swot-title { color: #3b82f6; }
+        .swot-box.threats .swot-title { color: #f59e0b; }
+        
+        .swot-list {
+            list-style: none;
+        }
+        
+        .swot-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        
+        .swot-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: inherit;
+        }
+        
+        /* Chart Section */
+        .chart-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .chart-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #fbbf24;
+        }
+        
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            max-width: 150px;
+        }
+        
+        .bar {
+            width: 100%;
+            background: linear-gradient(to top, #0c4a6e, #fbbf24);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1rem;
+        }
+        
+        .bar:hover {
+            filter: brightness(1.2);
+        }
+        
+        .bar-value {
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .bar-label {
+            margin-top: 1rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+        
+        .bar.highlight {
+            background: linear-gradient(to top, #f59e0b, #fbbf24);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+        }
+        
+        /* Contact Section */
+        .contact-slide {
+            background: linear-gradient(135deg, #0c4a6e 0%, #075985 100%);
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-label {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-value {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 1.25rem 3rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: #fbbf24;
+            transform: scale(1.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Print styles */
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: 100vh;
+            }
+            
+            .nav-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Capa -->
+    <section class="slide hero-slide">
+        <div class="badge fade-in">Oportunidade Exclusiva</div>
+        <h1 class="fade-in delay-1">Terreno de Esquina<br>com Casa</h1>
+        <p class="subtitle fade-in delay-2">Rua Belo Horizonte, 131 • Vila Júlia, Poá/SP</p>
+        
+        <div class="hero-stats fade-in delay-3">
+            <div class="stat-card">
+                <span class="stat-value">R$ 400K</span>
+                <div class="stat-label">Valor do Investimento</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">180m²</span>
+                <div class="stat-label">Área do Terreno</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">+30%</span>
+                <div class="stat-label">Valorização Projetada até 2028</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">1,3km</span>
+                <div class="stat-label">da Estação Poá (CPTM)</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; color: #94a3b8; font-size: 0.875rem;" class="fade-in delay-3">
+            Documento Confidencial • Fevereiro 2025
+        </div>
+    </section>
+
+    <!-- Slide 2: O Imóvel -->
+    <section class="slide content-slide">
+        <h2>O Imóvel</h2>
+        
+        <div class="grid-2">
+            <div class="info-card fade-in">
+                <h3>📍 Localização Estratégica</h3>
+                <ul>
+                    <li><span class="label">Endereço:</span> <span class="value">Rua Belo Horizonte, 131</span></li>
+                    <li><span class="label">Esquina com:</span> <span class="value">Rua Ipanema</span></li>
+                    <li><span class="label">Bairro:</span> <span class="value">Vila Júlia (residencial consolidado)</span></li>
+                    <li><span class="label">CEP:</span> <span class="value">08563-410</span></li>
+                    <li><span class="label">Coordenadas:</span> <span class="value">-23.5328° S, -46.3456° O</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-1">
+                <h3>🏗️ Características Físicas</h3>
+                <ul>
+                    <li><span class="label">Área Total:</span> <span class="value">180m² (esquina)</span></li>
+                    <li><span class="label">Testada Principal:</span> <span class="value">~9m (Rua Belo Horizonte)</span></li>
+                    <li><span class="label">Testada Secundária:</span> <span class="value">~20m (Rua Ipanema)</span></li>
+                    <li><span class="label">Topografia:</span> <span class="value">Plana</span></li>
+                    <li><span class="label">Formato:</span> <span class="value">Regular (testada dupla)</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>🏠 Construção Atual</h3>
+                <ul>
+                    <li><span class="label">Área Construída:</span> <span class="value">120m²</span></li>
+                    <li><span class="label">Distribuição:</span> <span class="value">2 Quartos, Sala, Cozinha</span></li>
+                    <li><span class="label">Banheiros:</span> <span class="value">1</span></li>
+                    <li><span class="label">Vagas:</span> <span class="value">1 (coberta)</span></li>
+                    <li><span class="label">Estado:</span> <span class="value">Bom (pronta para morar)</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>✨ Diferenciais</h3>
+                <ul>
+                    <li><span class="label">Visibilidade:</span> <span class="value">Dupla (duas frentes)</span></li>
+                    <li><span class="label">Iluminação:</span> <span class="value">Natural superior</span></li>
+                    <li><span class="label">Acessos:</span> <span class="value">2 independentes possíveis</span></li>
+                    <li><span class="label">Documentação:</span> <span class="value">Regular e escriturada</span></li>
+                    <li><span class="label">Zoneamento:</span> <span class="value">Residencial (CA 2,5x)</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Catalyst Principal -->
+    <section class="slide content-slide">
+        <h2>O Catalyst de Valorização</h2>
+        
+        <div class="catalyst-section fade-in">
+            <div style="font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; color: #94a3b8; margin-bottom: 0.5rem;">
+                Complexo Viário do Alto Tietê
+            </div>
+            <div class="catalyst-title">Rodoanel Leste • Acesso Direto a Poá</div>
+            <div class="catalyst-value">+30% Valorização</div>
+            <p style="margin-top: 1rem; color: #cbd5e1; font-size: 1.125rem;">
+                Entrega prevista: <strong>Novembro/2027</strong> • Investimento: <strong>R$ 1+ bilhão</strong>
+            </p>
+        </div>
+        
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="highlight-box fade-in delay-1">
+                <h3 style="color: #fbbf24; margin-bottom: 1rem;">🚗 Impacto na Mobilidade</h3>
+                <ul style="list-style: none; color: #cbd5e1;">
+                    <li style="padding: 0.5rem 0;">• Redução de <strong>30 minutos</strong> no deslocamento diário</li>
+                    <li style="padding: 0.5rem 0;">• Acesso ao Rodoanel: de <strong>22km</strong> para <strong>2,5km</strong></li>
+                    <li style="padding: 0.5rem 0;">• Novas alças de acesso em Poá e Suzano</li>
+                    <li style="padding: 0.5rem 0;">• Viadutos de até <strong>900 metros</strong> de extensão</li>
+                    <li style="padding: 0.5rem 0;">• <strong>1,6 milhão</strong> de moradores beneficiados</li>
+                </ul>
+                <p style="margin-top: 1rem; font-size: 0.875rem; color: #64748b;">
+                    Fonte: Governo do Estado de São Paulo / SPMAR • Janeiro/2026
+                </p>
+            </div>
+            
+            <div class="highlight-box fade-in delay-2">
+                <h3 style="color: #fbbf24; margin-bottom: 1rem;">📈 Projeção de Valorização</h3>
+                <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                    Baseado em cases históricos de infraestrutura viária similar:
+                </p>
+                <ul style="list-style: none; color: #cbd5e1;">
+                    <li style="padding: 0.5rem 0;">• Linha 15-Prata (Monotrilho): <strong>+60% em 3 anos</strong></li>
+                    <li style="padding: 0.5rem 0;">• Linha 13-Jade (CPTM): <strong>+45% em 5 anos</strong></li>
+                    <li style="padding: 0.5rem 0;">• Rodoanel Oeste: <strong>+35% em 2 anos</strong></li>
+                </ul>
+                <p style="margin-top: 1rem; color: #fbbf24; font-weight: 600;">
+                    Conservador para Poá: +30% até 2028
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Localização e Infraestrutura -->
+    <section class="slide content-slide">
+        <h2>Localização Premium</h2>
+        
+        <div class="grid-2">
+            <div class="info-card fade-in">
+                <h3>🚆 Transporte Público</h3>
+                <ul>
+                    <li><span class="label">Estação Poá (CPTM):</span> <span class="value">1,3km (15 min a pé)</span></li>
+                    <li><span class="label">Linha:</span> <span class="value">11-Coral (Expresso Leste)</span></li>
+                    <li><span class="label">Tempo até São Paulo (Brás):</span> <span class="value">45 minutos</span></li>
+                    <li><span class="label">Estação Calmon Viana:</span> <span class="value">2,5km</span></li>
+                    <li><span class="label">Ônibus municipais:</span> <span class="value">3 linhas na região</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-1">
+                <h3>🏥 Saúde & Educação</h3>
+                <ul>
+                    <li><span class="label">Centro Educacional Ipiranga:</span> <span class="value">500m</span></li>
+                    <li><span class="label">Escola Estadual Padre Eustáquio:</span> <span class="value">600m</span></li>
+                    <li><span class="label">Colégio Cooperativa:</span> <span class="value">800m</span></li>
+                    <li><span class="label">Hospital Municipal:</span> <span class="value">2km</span></li>
+                    <li><span class="label">UBS Vila Júlia:</span> <span class="value">1,2km</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>🛍️ Comércio & Serviços</h3>
+                <ul>
+                    <li><span class="label">Supermercado Nagumo:</span> <span class="value">1,2km</span></li>
+                    <li><span class="label">Farmácias 24h:</span> <span class="value">500m</span></li>
+                    <li><span class="label">Bancos (Caixa, Bradesco):</span> <span class="value">800m</span></li>
+                    <li><span class="label">Shopping Center:</span> <span class="value">4,5km</span></li>
+                    <li><span class="label">Avenida Brasil:</span> <span class="value">800m</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>🌳 Lazer & Cultura</h3>
+                <ul>
+                    <li><span class="label">Praça de Eventos Lucélia Gomes:</span> <span class="value">700m</span></li>
+                    <li><span class="label">Teatro Municipal:</span> <span class="value">800m</span></li>
+                    <li><span class="label">Parque Municipal:</span> <span class="value">600m</span></li>
+                    <li><span class="label">Score de Localização:</span> <span class="value" style="color: #fbbf24;">8,5/10</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="highlight-box fade-in delay-3" style="margin-top: 2rem;">
+            <p style="color: #cbd5e1; text-align: center; font-size: 1.125rem;">
+                <strong>Contexto Municipal:</strong> Poá possui 116.771 habitantes (IBGE 2022) • 
+                Renda média: R$ 2.100/hab • IDH: 0,771 (alto) • 
+                Crescimento populacional: 1,2% a.a.
+            </p>
+        </div>
+    </section>
+
+    <!-- Slide 5: Análise de Mercado -->
+    <section class="slide content-slide">
+        <h2>Análise de Mercado</h2>
+        
+        <div class="highlight-box fade-in" style="text-align: center; margin-bottom: 2rem;">
+            <p style="font-size: 1.5rem; color: #fbbf24; font-weight: 700;">
+                14% ABAIXO DA MÉDIA REGIONAL
+            </p>
+            <p style="color: #94a3b8; margin-top: 0.5rem;">
+                Preço atual: R$ 2.222/m² vs Média regional: R$ 2.593/m²
+            </p>
+        </div>
+        
+        <div class="table-container fade-in delay-1">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imóvel Comparável</th>
+                        <th>Área</th>
+                        <th>Preço</th>
+                        <th>R$/m²</th>
+                        <th>Diferencial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Terreno Vila Júlia (meio de quadra)</td>
+                        <td>200m²</td>
+                        <td>R$ 450.000</td>
+                        <td>R$ 2.250</td>
+                        <td>Sem esquina</td>
+                    </tr>
+                    <tr>
+                        <td>Casa 2Q Vila Júlia</td>
+                        <td>150m²</td>
+                        <td>R$ 420.000</td>
+                        <td>R$ 2.800</td>
+                        <td>Menor terreno</td>
+                    </tr>
+                    <tr>
+                        <td>Terreno esquina Poá centro</td>
+                        <td>160m²</td>
+                        <td>R$ 400.000</td>
+                        <td>R$ 2.500</td>
+                        <td>Mais movimento</td>
+                    </tr>
+                    <tr>
+                        <td>Casa 3Q região</td>
+                        <td>180m²</td>
+                        <td>R$ 480.000</td>
+                        <td>R$ 2.666</td>
+                        <td>Mais quartos</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td><strong>➤ RUA BELO HORIZONTE, 131</strong></td>
+                        <td><strong>180m²</strong></td>
+                        <td><strong>R$ 400.000</strong></td>
+                        <td><strong>R$ 2.222</strong></td>
+                        <td><strong>Terreno de esquina</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="info-card fade-in delay-2">
+                <h3>📊 Mercado em 2025</h3>
+                <ul>
+                    <li><span class="label">Valorização média nacional:</span> <span class="value">+6,5%</span></li>
+                    <li><span class="label">Inflação 2025:</span> <span class="value">4,26%</span></li>
+                    <li><span class="label">Ganho real:</span> <span class="value">+2,24%</span></li>
+                    <li><span class="label">Valorização histórica Poá:</span> <span class="value">8-12% a.a.</span></li>
+                </ul>
+                <p style="margin-top: 1rem; font-size: 0.875rem; color: #64748b;">
+                    Fonte: Índice FipeZap • Janeiro/2026
+                </p>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>🎯 Timing Ideal</h3>
+                <ul>
+                    <li><span class="label">Janela de oportunidade:</span> <span class="value">24 meses</span></li>
+                    <li><span class="label">Compra:</span> <span class="value">Agora (2025)</span></li>
+                    <li><span class="label">Entrega Rodoanel:</span> <span class="value">Nov/2027</span></li>
+                    <li><span class="label">Maximização de valor:</span> <span class="value">2028</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Potencial Construtivo -->
+    <section class="slide content-slide">
+        <h2>Potencial Construtivo</h2>
+        <p style="text-align: center; color: #94a3b8; margin-bottom: 3rem;">Zoneamento: Residencial • Coeficiente de Aproveitamento: 2,5x • Possibilidade de uso misto</p>
+        
+        <div class="roi-grid">
+            <div class="roi-card recommended fade-in">
+                <div class="roi-badge">RECOMENDADO</div>
+                <div class="roi-title">Opção A: Studios/Quitinetes</div>
+                <div class="roi-metric">63,8%</div>
+                <div class="roi-detail">Margem Bruta de Lucro</div>
+                
+                <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <div class="roi-detail">• 10 unidades de 30m²</div>
+                    <div class="roi-detail">• VGV: R$ 1,8 milhão</div>
+                    <div class="roi-detail">• Investimento: R$ 1,1 milhão</div>
+                    <div class="roi-detail">• Lucro: R$ 701 mil</div>
+                    <div class="roi-detail">• ROI: 31,9% a.a.</div>
+                    <div class="roi-detail">• Payback: 24 meses</div>
+                </div>
+                
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(34, 197, 94, 0.1); border-radius: 8px; color: #22c55e; font-size: 0.875rem;">
+                    ✓ Melhor ROI • Demanda alta CPTM • Ticket acessível
+                </div>
+            </div>
+            
+            <div class="roi-card fade-in delay-1">
+                <div class="roi-title">Opção B: Sobrados Geminados</div>
+                <div class="roi-metric">26,3%</div>
+                <div class="roi-detail">Margem Bruta de Lucro</div>
+                
+                <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <div class="roi-detail">• 2 unidades de 140m²</div>
+                    <div class="roi-detail">• VGV: R$ 1,4 milhão</div>
+                    <div class="roi-detail">• Investimento: R$ 1,1 milhão</div>
+                    <div class="roi-detail">• Lucro: R$ 292 mil</div>
+                    <div class="roi-detail">• ROI: 15,8% a.a.</div>
+                    <div class="roi-detail">• Payback: 20 meses</div>
+                </div>
+                
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px; color: #3b82f6; font-size: 0.875rem;">
+                    ✓ Público famílias • Execução mais simples
+                </div>
+            </div>
+            
+            <div class="roi-card fade-in delay-2">
+                <div class="roi-title">Opção C: Uso Misto</div>
+                <div class="roi-metric">6,7%</div>
+                <div class="roi-detail">Margem Bruta (venda) ou Renda Passiva</div>
+                
+                <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+                    <div class="roi-detail">• Térreo comercial (80m²)</div>
+                    <div class="roi-detail">• 2 apartamentos 2Q (60m² cada)</div>
+                    <div class="roi-detail">• VGV: R$ 950 mil</div>
+                    <div class="roi-detail">• Aluguel comercial: R$ 3.000/mês</div>
+                    <div class="roi-detail">• Diversificação de receita</div>
+                </div>
+                
+                <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(245, 158, 11, 0.1); border-radius: 8px; color: #f59e0b; font-size: 0.875rem;">
+                  ✓ Renda recorrente • Maior liquidez
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Projeção de Valorização -->
+    <section class="slide content-slide">
+        <h2>Projeção de Valorização (2025-2028)</h2>
+        
+        <div class="chart-container fade-in">
+            <div class="chart-title">Cenário Conservador: Valor do Imóvel</div>
+            <div class="bar-chart">
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 40%;">
+                        <span class="bar-value">R$400k</span>
+                    </div>
+                    <div class="bar-label">2025<br>(Atual)</div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 45%;">
+                        <span class="bar-value">R$424k</span>
+                    </div>
+                    <div class="bar-label">2026<br>(+6%)</div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 50%;">
+                        <span class="bar-value">R$449k</span>
+                    </div>
+                    <div class="bar-label">2027<br>(+6%)</div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar highlight" style="height: 80%;">
+                        <span class="bar-value">R$551k</span>
+                    </div>
+                    <div class="bar-label" style="color: #fbbf24; font-weight: 700;">2028<br>(+30% Rodoanel)</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-around; margin-top: 2rem; text-align: center;">
+                <div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #22c55e;">+37,8%</div>
+                    <div style="color: #94a3b8; font-size: 0.875rem;">Ganho Total em 3 anos</div>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #fbbf24;">R$ 151 mil</div>
+                    <div style="color: #94a3b8; font-size: 0.875rem;">Valorização em R$</div>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 700; color: #3b82f6;">Cenário Moderado:<br>+48,8%</div>
+                    <div style="color: #94a3b8; font-size: 0.875rem;">Até R$ 595 mil</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="info-card fade-in">
+                <h3>📈 Fatores de Valorização</h3>
+                <ul>
+                    <li><span class="label">Rodoanel Leste:</span> <span class="value" style="color: #fbbf24;">+30%</span></li>
+                    <li><span class="label">Proximidade CPTM:</span> <span class="value">+15%</span></li>
+                    <li><span class="label">Desenvolvimento regional:</span> <span class="value">+8%</span></li>
+                    <li><span class="label">Inflação/mercado:</span> <span class="value">+6% a.a.</span></li>
+                </ul>
+            </div>
+            
+            <div class="info-card fade-in delay-1">
+                <h3>🎯 Estratégia Recomendada</h3>
+                <ul>
+                    <li><span class="label">Compra:</span> <span class="value">Agora (2025)</span></li>
+                    <li><span class="label">Construção:</span> <span class="value">12-18 meses</span></li>
+                    <li><span class="label">Lançamento:</span> <span class="value">2026</span></li>
+                    <li><span class="label">Entrega:</span> <span class="value">2027 (com Rodoanel)</span></li>
+                </ul>
+                <p style="margin-top: 1rem; color: #22c55e; font-size: 0.875rem;">
+                    Maximiza o ganho de valorização
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Análise SWOT -->
+    <section class="slide content-slide">
+        <h2>Análise Estratégica (SWOT)</h2>
+        
+        <div class="swot-grid">
+            <div class="swot-box strengths fade-in">
+                <div class="swot-title">💪 Forças</div>
+                <ul class="swot-list">
+                    <li>Preço 14% abaixo da média regional</li>
+                    <li>Terreno de esquina (apenas 5% em Poá)</li>
+                    <li>1,3km da Estação Poá (CPTM)</li>
+                    <li>Beneficiado pelo Rodoanel (obra confirmada)</li>
+                    <li>Bairro consolidado com infraestrutura completa</li>
+                    <li>Documentação regular e escriturada</li>
+                    <li>Potencial construtivo alto (CA 2,5)</li>
+                    <li>Pronto para morar OU construir</li>
+                </ul>
+            </div>
+            
+            <div class="swot-box weaknesses fade-in delay-1">
+                <div class="swot-title">⚠️ Fraquezas</div>
+                <ul class="swot-list">
+                    <li>Casa atual com 50+ anos (necessita reforma/demolição)</li>
+                    <li>Terreno médio (180m²) - limita projetos grandes</li>
+                    <li>Bairro não é centro (menos movimento comercial)</li>
+                    <li>Rua residencial (não é avenida principal)</li>
+                </ul>
+            </div>
+            
+            <div class="swot-box opportunities fade-in delay-2">
+                <div class="swot-title">🚀 Oportunidades</div>
+                <ul class="swot-list">
+                    <li>Rodoanel: Valorização +30% até 2028</li>
+                    <li>TOD: Tendência global de valorização</li>
+                    <li>Demanda por studios próximos à CPTM</li>
+                    <li>Poá crescendo no ranking de competitividade</li>
+                    <li>Plano Diretor incentivando verticalização</li>
+                    <li>Baixa oferta de terrenos de esquina</li>
+                    <li>Timing ideal: comprar antes da valorização</li>
+                </ul>
+            </div>
+            
+            <div class="swot-box threats fade-in delay-2">
+                <div class="swot-title">⚡ Ameaças</div>
+                <ul class="swot-list">
+                    <li>Possível atraso na obra do Rodoanel</li>
+                    <li>Crise econômica afetando mercado imobiliário</li>
+                    <li>Aumento de juros reduzindo financiamentos</li>
+                    <li>Concorrência de novos lançamentos</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="highlight-box fade-in delay-3" style="margin-top: 2rem; text-align: center;">
+            <p style="font-size: 1.25rem; color: #22c55e; font-weight: 700;">
+                ✓ Avaliação Geral: Oportunidade de ALTO POTENCIAL com riscos BAIXOS
+            </p>
+        </div>
+    </section>
+
+    <!-- Slide 9: Público-Alvo -->
+    <section class="slide content-slide">
+        <h2>Público-Alvo Recomendado</h2>
+        
+        <div class="grid-2">
+            <div class="info-card fade-in" style="border: 2px solid #fbbf24;">
+                <h3>🏗️ Construtora/Incorporadora ⭐</h3>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Perfil Ideal</p>
+                <ul>
+                    <li><span class="label">Foco:</span> <span class="value">Empreendimentos médio padrão</span></li>
+                    <li><span class="label">ROI esperado:</span> <span class="value">25%+ em 24 meses</span></li>
+                    <li><span class="label">Atuação:</span> <span class="value">Alto Tietê ou RM São Paulo</span></li>
+                    <li><span class="label">Experiência:</span> <span class="value">Studios/apartamentos compactos</span></li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(251, 191, 36, 0.1); border-radius: 8px;">
+                    <p style="color: #fbbf24; font-weight: 600;">Estratégia B2B:</p>
+                    <p style="color: #cbd5e1; font-size: 0.875rem; margin-top: 0.5rem;">
+                        Valor: R$ 380k-400k • Prazo: 15-30 dias • Pagamento: À vista
+                    </p>
+                </div>
+            </div>
+            
+            <div class="info-card fade-in delay-1">
+                <h3>👤 Investidor Pessoa Física</h3>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Perfil Arrojado</p>
+                <ul>
+                    <li><span class="label">Objetivo:</span> <span class="value">Valorização de capital</span></li>
+                    <li><span class="label">Horizonte:</span> <span class="value">2-3 anos</span></li>
+                    <li><span class="label">Apetite:</span> <span class="value">Comprar "na planta" da valorização</span></li>
+                    <li><span class="label">Capital:</span> <span class="value">Disponível para investimento</span></li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
+                    <p style="color: #3b82f6; font-weight: 600;">Estratégia:</p>
+                    <p style="color: #cbd5e1; font-size: 0.875rem; margin-top: 0.5rem;">
+                        Valor: R$ 370k-390k • Prazo: 30-45 dias • Financiamento + entrada
+                    </p>
+                </div>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>👨‍👩‍👧‍👦 Família</h3>
+                <p style="color: #94a3b8; margin-bottom: 1rem;">Moradia + Mobilidade</p>
+                <ul>
+                    <li><span class="label">Perfil:</span> <span class="value">Trabalha em São Paulo</span></li>
+                    <li><span class="label">Busca:</span> <span class="value">Qualidade de vida + mobilidade</span></li>
+                    <li><span class="label">Composição:</span> <span class="value">3-4 membros</span></li>
+                    <li><span class="label">Renda:</span> <span class="value">R$ 8.000+ familiar</span></li>
+                </ul>
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border-radius: 8px;">
+                    <p style="color: #22c55e; font-weight: 600;">Estratégia:</p>
+                    <p style="color: #cbd5e1; font-size: 0.875rem; margin-top: 0.5rem;">
+                        Valor: R$ 350k-380k • Prazo: 45-90 dias • Financiamento
+                    </p>
+                </div>
+            </div>
+            
+            <div class="info-card fade-in delay-2">
+                <h3>📋 Próximos Passos</h3>
+                <ul>
+                    <li><span class="label">Etapa 1:</span> <span class="value">Análise inicial (3-5 dias)</span></li>
+                    <li><span class="label">Etapa 2:</span> <span class="value">Visita técnica (agendamento imediato)</span></li>
+                    <li><span class="label">Etapa 3:</span> <span class="value">Due diligence (5-10 dias)</span></li>
+                    <li><span class="label">Etapa 4:</span> <span class="value">Proposta e negociação (3-5 dias)</span></li>
+                    <li><span class="label">Etapa 5:</span> <span class="value">Fechamento (10-15 dias)</span></li>
+                </ul>
+                <p style="margin-top: 1rem; color: #fbbf24; font-size: 0.875rem;">
+                    Total: 25-40 dias do primeiro contato até a compra
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Contato -->
+    <section class="slide contact-slide">
+        <h2 style="color: #ffffff;">Interessado?</h2>
+        <p style="font-size: 1.25rem; color: #94a3b8; margin-bottom: 3rem;">
+            Esta oportunidade única não ficará disponível por muito tempo
+        </p>
+        
+        <div class="contact-grid fade-in">
+            <div class="contact-card">
+                <div class="contact-icon">👤</div>
+                <div class="contact-label">Proprietário</div>
+                <div class="contact-value">Paulo Rodrigues</div>
+                <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #94a3b8;">Fotógrafo Profissional</div>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">WhatsApp/Telefone</div>
+                <div class="contact-value">(11) 99954-5349</div>
+                <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #94a3b8;">Atendimento imediato</div>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-label">E-mail</div>
+                <div class="contact-value" style="font-size: 1rem;">prm.rodrigues@gmail.com</div>
+                <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #94a3b8;">Resposta em 24h</div>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon">🌐</div>
+                <div class="contact-label">Landing Page</div>
+                <div class="contact-value" style="font-size: 0.9rem;">paulorodriguesfotografo.com.br/casa-em-poa-sp</div>
+                <div style="margin-top: 0.5rem; font-size: 0.875rem; color: #94a3b8;">Fotos e informações</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 16px; max-width: 600px;" class="fade-in delay-1">
+            <p style="color: #fbbf24; font-weight: 700; margin-bottom: 1rem;">
+                🚀 Oportunidade Única
+            </p>
+            <p style="color: #e2e8f0; line-height: 1.6;">
+                Este imóvel representa uma rara combinação de localização estratégica, 
+                preço competitivo, potencial construtivo e catalyst de valorização confirmado. 
+                A janela de oportunidade é limitada até a conclusão do Rodoanel em 2027.
+            </p>
+        </div>
+        
+        <a href="tel:11999545349" class="cta-button fade-in delay-2">
+            Agendar Visita Agora
+        </a>
+        
+        <p style="margin-top: 3rem; color: #64748b; font-size: 0.75rem;">
+            Documento preparado em Fevereiro 2025 • Validade das informações: 90 dias<br>
+            As projeções são estimativas baseadas em dados históricos e não constituem garantia de retorno
+        </p>
+    </section>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSlide(0)"></div>
+        <div class="dot" onclick="scrollToSlide(1)"></div>
+        <div class="dot" onclick="scrollToSlide(2)"></div>
+        <div class="dot" onclick="scrollToSlide(3)"></div>
+        <div class="dot" onclick="scrollToSlide(4)"></div>
+        <div class="dot" onclick="scrollToSlide(5)"></div>
+        <div class="dot" onclick="scrollToSlide(6)"></div>
+        <div class="dot" onclick="scrollToSlide(7)"></div>
+        <div class="dot" onclick="scrollToSlide(8)"></div>
+        <div class="dot" onclick="scrollToSlide(9)"></div>
+    </div>
+
+    <script>
+        // Smooth scroll between slides
+        function scrollToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            slides[index].scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Update active dot on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(document.querySelectorAll('.slide')).indexOf(entry.target);
+                    document.querySelectorAll('.dot').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const slides = document.querySelectorAll('.slide');
+            const current = Array.from(slides).findIndex(slide => {
+                const rect = slide.getBoundingClientRect();
+                return rect.top >= 0 && rect.top < window.innerHeight / 2;
+            });
+            
+            if (e.key === 'ArrowDown' && current < slides.length - 1) {
+                scrollToSlide(current + 1);
+            } else if (e.key === 'ArrowUp' && current > 0) {
+                scrollToSlide(current - 1);
+            }
+        });
+    </script>
+</body>
+</html>
